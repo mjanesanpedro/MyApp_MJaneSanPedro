@@ -1,0 +1,484 @@
+// Starbucks Color Scheme
+:root {
+  --starbucks-green: #006241;
+  --starbucks-light-green: #d4e9e2;
+  --starbucks-gold: #cba258;
+  --starbucks-warm-neutral: #f2f0eb;
+  --starbucks-dark: #1e3932;
+}
+
+.starbucks-header {
+  ion-toolbar {
+    --background: var(--starbucks-green);
+    --color: white;
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      .logo-icon {
+        margin-right: 8px;
+        font-size: 24px;
+        color: var(--starbucks-gold);
+      }
+      
+      span {
+        font-weight: 600;
+        font-size: 1.2em;
+      }
+    }
+
+    .header-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.7em;
+      min-width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.starbucks-content {
+  --background: var(--starbucks-warm-neutral);
+}
+
+// Hero Section
+.hero-section {
+  background: linear-gradient(135deg, var(--starbucks-green) 0%, #00452a 100%);
+  color: white;
+  padding: 60px 20px 80px;
+  position: relative;
+  overflow: hidden;
+  
+  .hero-content {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    
+    .hero-title {
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.5s forwards;
+    }
+    
+    .hero-subtitle {
+      font-size: 1.2em;
+      opacity: 0.9;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.8s forwards;
+    }
+  }
+  
+  .floating-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    .floating-element {
+      position: absolute;
+      font-size: 2em;
+      opacity: 0.1;
+      animation: float 6s ease-in-out infinite;
+      
+      &.element-1 {
+        top: 20%;
+        left: 10%;
+        animation-delay: 0s;
+      }
+      
+      &.element-2 {
+        top: 30%;
+        right: 15%;
+        animation-delay: 2s;
+      }
+      
+      &.element-3 {
+        bottom: 25%;
+        left: 20%;
+        animation-delay: 4s;
+      }
+    }
+  }
+}
+
+// Products Section
+.products-section {
+  padding: 40px 20px;
+  margin-top: -40px;
+  position: relative;
+  z-index: 3;
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 40px;
+    
+    h2 {
+      color: var(--starbucks-dark);
+      font-size: 2em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    
+    p {
+      color: var(--starbucks-green);
+      font-size: 1.1em;
+    }
+  }
+}
+
+// Loading State
+.loading-container {
+  text-align: center;
+  padding: 60px 20px;
+  
+  ion-spinner {
+    margin-bottom: 16px;
+    --color: var(--starbucks-green);
+  }
+  
+  p {
+    color: var(--starbucks-dark);
+    font-size: 1.1em;
+  }
+}
+
+// Error State
+.error-container {
+  text-align: center;
+  padding: 60px 20px;
+  
+  .error-icon-large {
+    font-size: 64px;
+    color: var(--starbucks-gold);
+    margin-bottom: 16px;
+  }
+  
+  h3 {
+    color: var(--starbucks-dark);
+    margin-bottom: 8px;
+  }
+  
+  p {
+    color: #666;
+    margin-bottom: 24px;
+  }
+}
+
+// Product Cards
+.product-card {
+  border-radius: 20px;
+  margin: 8px;
+  background: white;
+  box-shadow: 0 8px 32px rgba(0, 98, 65, 0.1);
+  border: 1px solid var(--starbucks-light-green);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+  position: relative;
+  
+  &:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(0, 98, 65, 0.2);
+  }
+  
+  .card-badge {
+    position: absolute;
+    top: -8px;
+    right: 16px;
+    background: var(--starbucks-gold);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 600;
+    z-index: 10;
+    
+    &.popular {
+      background: #ff4444;
+    }
+  }
+  
+  .image-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px 16px 0 0;
+    height: 200px;
+    background: var(--starbucks-light-green);
+    
+    .product-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .image-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 98, 65, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      
+      .quick-view-btn {
+        --background: white;
+        --color: var(--starbucks-green);
+        transform: scale(0.8);
+        transition: transform 0.3s ease;
+      }
+    }
+    
+    .image-loading, .image-error {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--starbucks-light-green);
+      color: var(--starbucks-dark);
+      
+      .error-icon {
+        font-size: 48px;
+        margin-bottom: 8px;
+        opacity: 0.5;
+      }
+      
+      p {
+        font-size: 0.9em;
+        opacity: 0.7;
+      }
+    }
+    
+    &:hover {
+      .product-image {
+        transform: scale(1.1);
+      }
+      
+      .image-overlay {
+        opacity: 1;
+        
+        .quick-view-btn {
+          transform: scale(1);
+        }
+      }
+    }
+  }
+  
+  .card-header {
+    padding: 16px 16px 8px;
+    
+    .product-name {
+      font-size: 1.2em;
+      font-weight: 600;
+      color: var(--starbucks-dark);
+      margin-bottom: 4px;
+    }
+    
+    .product-category {
+      color: var(--starbucks-green);
+      font-size: 0.9em;
+      font-weight: 500;
+    }
+  }
+  
+  .card-content {
+    padding: 0 16px 16px;
+    
+    .product-description {
+      color: #666;
+      font-size: 0.9em;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    
+    .nutrition-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+      
+      .nutrition-tag {
+        padding: 4px 8px;
+        border-radius: 12px;
+        font-size: 0.75em;
+        font-weight: 500;
+        
+        &.tag-hot, &.tag-sweet, &.tag-dairy, &.tag-spiced, &.tag-chocolate, &.tag-creamy, &.tag-white-chocolate {
+          background: #ffe8e6;
+          color: #d13415;
+        }
+        
+        &.tag-iced, &.tag-strong, &.tag-refreshing, &.tag-simple {
+          background: #e6f3ff;
+          color: #0066cc;
+        }
+        
+        &.tag-vegan, &.tag-green-tea, &.tag-low-calorie {
+          background: #e6f7e6;
+          color: var(--starbucks-green);
+        }
+        
+        &.tag-fruity, &.tag-seasonal {
+          background: #fff2e6;
+          color: #cc5500;
+        }
+      }
+    }
+    
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      
+      .price-section {
+        .price {
+          font-size: 1.3em;
+          font-weight: 700;
+          color: var(--starbucks-green);
+        }
+        
+        .original-price {
+          font-size: 0.9em;
+          color: #999;
+          text-decoration: line-through;
+          margin-left: 8px;
+        }
+      }
+      
+      .add-to-cart-btn {
+        --background: var(--starbucks-green);
+        --background-hover: var(--starbucks-dark);
+        --color: white;
+        --border-radius: 20px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        min-width: 120px;
+        
+        &:disabled {
+          opacity: 0.6;
+        }
+        
+        &.added {
+          --background: var(--starbucks-gold);
+          animation: bounce 0.5s ease;
+        }
+        
+        ion-spinner {
+          --color: white;
+        }
+      }
+    }
+  }
+}
+
+// Floating Cart
+.floating-cart {
+  .cart-fab {
+    --background: var(--starbucks-green);
+    position: relative;
+    
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ff4444;
+      color: white;
+      border-radius: 50%;
+      min-width: 24px;
+      height: 24px;
+      font-size: 0.8em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: pulse 2s infinite;
+    }
+  }
+}
+
+// Animations
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(10deg);
+  }
+}
+
+@keyframes bounce {
+  0%, 20%, 60%, 100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.1);
+  }
+  80% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .hero-section {
+    padding: 40px 20px 60px;
+    
+    .hero-title {
+      font-size: 2em;
+    }
+  }
+  
+  .products-section {
+    padding: 20px 16px;
+  }
+  
+  .product-card {
+    margin: 4px;
+  }
+  
+  .card-footer {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    
+    .add-to-cart-btn {
+      min-width: auto;
+    }
+  }
+}
